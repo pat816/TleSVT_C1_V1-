@@ -1,1 +1,48 @@
-https://codepen.io/Pat-898/pen/OPVKLPo
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculateur Panneau Photovoltaïque</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f0f8ff; }
+    h1 { color: #1e90ff; }
+    label { display: block; margin-top: 10px; }
+    input { margin-bottom: 10px; padding: 5px; width: 100px; }
+    button { padding: 10px 20px; background-color: #1e90ff; color: white; border: none; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🔆 Calculateur de production photovoltaïque</h1>
+
+  <label>Puissance du panneau (W) :</label>
+  <input type="number" id="puissance" value="300">
+
+  <label>Heures d'ensoleillement par jour :</label>
+  <input type="number" id="ensoleillement" value="5">
+
+  <label>Rendement du système (%) :</label>
+  <input type="number" id="rendement" value="80">
+
+  <label>Nombre de jours :</label>
+  <input type="number" id="jours" value="365">
+
+  <br>
+  <button onclick="calculerProduction()">Calculer</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculerProduction() {
+      const puissance = parseFloat(document.getElementById('puissance').value);
+      const ensoleillement = parseFloat(document.getElementById('ensoleillement').value);
+      const rendement = parseFloat(document.getElementById('rendement').value) / 100;
+      const jours = parseFloat(document.getElementById('jours').value);
+
+      const production = puissance * ensoleillement * rendement * jours / 1000; // en kWh
+      document.getElementById('result').innerText =
+        `🔋 Production estimée : ${production.toFixed(2)} kWh`;
+    }
+  </script>
+</body>
+</html>
